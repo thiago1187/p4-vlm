@@ -1,41 +1,142 @@
-# TODO: nome do app
+# Prato em Foco
 
-> Este README precisa ser escrito pelo grupo (regra da P4). Os tópicos abaixo são só o roteiro.
+Uma foto do prato, uma estimativa do que você está comendo.
 
-## Proposta
-Para **TODO usuário**, que precisa **TODO tarefa**, o app recebe **TODO imagem** e devolve **TODO saída**.
+O Prato em Foco é o nosso projeto da Prática 4 de Visão Computacional. A ideia é ajudar quem quer ter uma noção da própria alimentação sem precisar registrar cada alimento manualmente.
 
-## Problema e usuário
-TODO: quem usa, qual problema real resolve.
+Para quem quer acompanhar o que come no dia a dia, o app recebe uma foto do prato e devolve os alimentos identificados, as porções e as calorias estimadas. Também dá para acrescentar um detalhe sobre o preparo ou a quantidade consumida.
 
-## Por que um VLM (e não só YOLO ou CLIP)
-TODO
+[Abrir o app](https://prato-em-foco-p4.streamlit.app).
 
-## Modelo / API
-- Modelo: `qwen/qwen3.8-27b` via Groq (TODO: confirmar o que foi usado)
-- Prompt de sistema contra alucinação e saída em JSON (`json_mode`): ver `prompts.py`
-- Esquema de saída: TODO colar o JSON
+## Como funciona
 
-## Interface
-Streamlit. TODO: justificar a escolha.
+Você envia uma foto ou usa a câmera, acrescenta uma informação se quiser e clica em Analisar prato. Pode informar, por exemplo, que o arroz é integral ou que comeu só metade.
 
-## Como rodar
+O app prepara a imagem e envia a foto junto com o texto para o modelo pela API da Groq. A resposta aparece em uma tabela, com o total estimado em destaque, o nível de confiança e uma observação sobre as incertezas da análise.
+
+Em Ver detalhes, dá para consultar e baixar a resposta em JSON. O histórico guarda as últimas dez análises enquanto a sessão estiver aberta.
+
+Os valores são aproximados. A foto não mostra o peso exato nem tudo que entrou no preparo, então o resultado não substitui uma avaliação nutricional.
+
+## Por que usamos um VLM
+
+A nossa tarefa junta imagem e texto. O modelo precisa reconhecer o que aparece no prato e considerar informações como o tipo de alimento ou a quantidade consumida.
+
+Um detector como o YOLO ajuda a localizar objetos das classes em que foi treinado. O CLIP ajuda a comparar uma imagem com descrições. Para este projeto, um VLM permite combinar a foto com o contexto da pessoa e devolver uma resposta estruturada, incluindo as incertezas.
+
+Isso também traz um problema. O modelo pode confundir alimentos, inventar ingredientes ou estimar mal as porções. Por isso, os erros fazem parte da avaliação do projeto.
+
+## Modelo e interface
+
+Usamos o modelo `qwen/qwen3.8-27b` pela API da Groq, com temperature de 0,2. As imagens são reduzidas para até 1024 pixels no maior lado antes do envio. O processamento do modelo acontece na nuvem.
+
+O prompt orienta o modelo a considerar apenas alimentos sustentados pela imagem, avisar quando não consegue identificar algo e tratar porções e calorias como estimativas. Também pede para não aceitar informações falsas sobre alimentos que não aparecem na foto. Essas regras ajudam a orientar a resposta, mas não garantem que o modelo vai segui-las.
+
+A saída usa JSON com status, alimentos, porções, calorias, total, confiança, itens não identificados e observação. O código confere os campos e os números, recalcula a soma e deixa o total sem estimativa quando faltam informações. Essa validação confere a estrutura, mas não consegue garantir que o alimento foi reconhecido corretamente.
+
+O [prompt completo](prompts.py) e uma [resposta real do teste com pizza](resultados/2026-11-30/principal/06_pizza_pepperoni.json) estão no repositório.
+
+Escolhemos o Streamlit porque ele facilita montar a interface em Python. Os componentes de upload, câmera, tabela e mensagens já vêm prontos, o que ajudou a colocar o protótipo para funcionar e testar o fluxo inteiro.
+
+## Como rodar no computador
+
+Você precisa de Python e de uma chave da API da Groq. A instalação foi conferida com Python 3.14 em um ambiente novo.
+
+Clone o repositório e entre na pasta do projeto.
+
 ```bash
-pip install -r requirements.txt
-cp .env.example .env   # e cole sua GROQ_API_KEY no .env
+git clone https://github.com/thiago1187/p4-vlm.git
+cd p4-vlm
+```
+
+No macOS ou Linux, crie e ative um ambiente virtual.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+No Windows, usando o Prompt de Comando, faça assim.
+
+```bat
+py -m venv .venv
+.venv\Scripts\activate.bat
+```
+
+Com o ambiente ativado, instale as dependências.
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+Faça uma cópia de `.env.example` com o nome `.env`. Você pode copiar pelo gerenciador de arquivos. No macOS ou Linux, também pode usar o comando abaixo.
+
+```bash
+cp .env.example .env
+```
+
+Abra o arquivo `.env` e substitua o valor de `GROQ_API_KEY` pela sua chave. Mantenha o modelo indicado em `VISION_MODEL`. A chave pode ser criada no [console da Groq](https://console.groq.com).
+
+O arquivo `.env` já está no `.gitignore`. Ele deve ficar somente no seu computador. No Streamlit publicado, a configuração pode ser feita pelo recurso de secrets.
+
+Depois, inicie o app.
+
+```bash
 streamlit run app.py
 ```
 
-## Testes e limitações
-TODO: tabela de acurácia por campo (`python avaliar.py acuracia`), pelo menos 2 erros reais do modelo e o que foi feito para reduzir.
+Abra o endereço mostrado no terminal e envie uma foto. O app aceita JPG, PNG e WebP de até 10 MB. Se faltar a chave, ocorrer um erro de conexão ou a API atingir o limite de uso, a interface mostra uma mensagem.
 
-## Prints
-TODO
+## Avaliação e resultados
+
+A avaliação principal usou dez fotos reais do Nutrition5k. Esse conjunto traz imagens de refeições, ingredientes, massas e valores nutricionais de referência. As fotos foram escolhidas por variedade antes das chamadas ao modelo.
+
+Cada imagem foi analisada uma vez, sem texto extra e sem fornecer o gabarito ao modelo. Para os alimentos, contamos como acerto quando os principais itens visíveis foram reconhecidos sem trocas ou inclusões indevidas. Para as calorias, aceitamos uma diferença de até 30 por cento em relação à referência.
+
+O modelo acertou a identificação em 6 das 10 fotos, ou 60 por cento. Nas calorias, ficou dentro da margem em 7 das 10 fotos, ou 70 por cento. O erro absoluto médio foi de 64,1 kcal.
+
+Esses resultados valem para essa amostra. Acertar a soma ou chegar perto das calorias de referência não significa que todos os alimentos foram reconhecidos corretamente.
+
+A [tabela de avaliação](avaliacao.csv) e a [documentação completa](DOCUMENTACAO-AVALIACAO.md) mostram os resultados, os critérios e o processo de conferência de cada caso. A [lista de fontes das fotos](exemplos/FONTES.md) registra os links originais, os créditos e a licença CC BY 4.0 do Nutrition5k.
+
+## Erros e tentativas de melhoria
+
+Em dois pratos, o modelo chamou frango de peixe. Em uma salada, incluiu azeitonas que não constavam da referência, que trazia mirtilos. Também acertou os nomes da pera e das amêndoas, mas subestimou as porções e as calorias.
+
+Nos testes anteriores trazidos pela Alana, o modelo inventou cenoura na salada, confundiu edamame com feijão azuki e deixou de reconhecer pepino. Em outro teste, aceitou a informação de que havia um bife escondido e incluiu 100 g de carne que não apareciam na foto. A análise de metade do prato chegou a 631 kcal, acima das 499 kcal da análise do prato inteiro.
+
+Para tentar reduzir esses problemas, testamos contexto correto e um reforço no prompt. Ao informar que a carne visível era frango e o acompanhamento era arroz integral, o modelo reconheceu os dois alimentos. O reforço contra comida escondida retirou o bife da lista de alimentos nos dois casos testados, mas ainda houve falhas no total e no ajuste da metade.
+
+A melhora foi parcial. Foram seis chamadas extras, separadas da avaliação principal. O reforço ficou restrito ao experimento e não foi aplicado ao app publicado. As [respostas dos experimentos](resultados/2026-11-30/robustez/) estão salvas para a equipe conferir.
+
+## Limitações
+
+A foto não revela o peso exato, a profundidade da porção ou ingredientes escondidos. Óleo, molho e forma de preparo podem mudar bastante as calorias. O modelo também pode dar respostas diferentes para a mesma imagem.
+
+A confiança exibida é uma avaliação do próprio modelo, não uma taxa de acerto medida. Além disso, as dez fotos vêm de um único conjunto de cafeterias na Califórnia e não representam toda a variedade de pratos do nosso dia a dia.
+
+## Como conferir os testes
+
+Para calcular a acurácia a partir da avaliação já preenchida, use este comando.
+
+```bash
+python avaliar.py acuracia
+```
+
+Para executar os testes do código, use o comando abaixo. São treze testes, nove de validação do JSON e quatro de leitura de imagens e interface. Todos passaram também em uma instalação nova. Eles verificam o código, não a acurácia do modelo.
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+O arquivo `avaliar_conjunto.py` executa a avaliação das fotos e os experimentos. Ele preserva as respostas que já estão salvas. As instruções para uma nova rodada estão na [documentação da avaliação](DOCUMENTACAO-AVALIACAO.md#como-reproduzir-e-conferir).
+
+## Apresentação e exemplos
+
+A [apresentação em PDF](apresentacao/Prato-em-Foco-P4-final.pdf) reúne os prints do app, as fotos, os resultados e as limitações. Também há uma [versão em PowerPoint](apresentacao/Prato-em-Foco-P4-final.pptx) e um [roteiro com as mudanças e a divisão das falas](apresentacao/ROTEIRO-E-MUDANCAS.md).
+
+As fotos para testar estão na pasta [exemplos](exemplos/). As respostas completas e os registros da avaliação estão em [resultados](resultados/2026-11-30/).
 
 ## Integrantes
-- TODO
-- TODO
-- TODO
 
-## Declaração de uso de IA
-TODO
+Thiago, Henrique e Alana.

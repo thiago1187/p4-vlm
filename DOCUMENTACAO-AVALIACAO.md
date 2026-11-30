@@ -1,6 +1,6 @@
 # Prato em Foco: avaliação, evidências e melhorias
 
-Avaliação realizada em **30/11/2026**, horário de Recife. Este documento reúne o que a equipe precisa saber para explicar os resultados. O README principal ficou reservado à escrita autoral do grupo.
+Avaliação realizada em **30/11/2026**, horário de Recife. Este documento reúne o que a equipe precisa saber para explicar os resultados. A visão geral do projeto e as instruções de execução estão no [README](README.md).
 
 ## Resultado que entra na apresentação
 
@@ -152,4 +152,4 @@ Cada registro permite rastrear imagem, hash, modelo, texto extra, prompt, respos
 - [Tabela de avaliação](avaliacao.csv).
 - `resultados/2026-11-30/`: evidências completas, revisão e métricas.
 
-O README principal não foi escrito nem alterado. A apresentação presencial e a revisão do README continuam sendo responsabilidades do grupo.
+O README está preenchido. A declaração de uso de IA será acrescentada depois pelo grupo, conforme combinado. A apresentação presencial e a revisão final do material continuam sendo responsabilidades do grupo.
