@@ -155,15 +155,7 @@ Os prompts estão na ordem em que foram enviados, como foram escritos. Tiramos a
 
 **24/11/2026**
 
-1. "preciso fazer a P4, analise oque eu preciso fazer para eu ja ir adiantando o trabalho. divida em tarefas meu grupo tem 3 pessoas. regra de trabalho comigo, utilize a minha conta github quando for fazer comandos git, a conta ja esta nesse macbook thiago1187 o nome. tambem nao utilize algo muito aprofundado por ser um trabalho tranquilo e com zero valor de comercial, é somente pratico e experimental"
-2. "leitor de rotulo para quem tem alergia é legal, pode ser qualquer tema? pode usar o meu github a vontade, deixe publico, e nao deixe claude como colaborador, somente a minha conta real"
-3. "declaracao de IA terá, mas por enquanto nao preencha nada, pois nao comecamos o trabalho estamos preparando"
-4. "me de ideias legais e faceis de fazer"
-5. "o tema pode ser quantas calorias tem o meu prato? ai tira foto do prato e descobre aproximadamente"
-6. "como a ideia é de faculdade, pode ser reconhecer oque tem no prato e estimar as calorias, nao precisa ser perfeito"
-7. "quero que voce crie um documento para mostrar a ideia do que vamos fazer, o tema e oque vamos inputar e ter de output. ferramentas que vamos utilizar e como vamos utilizar de forma simples de entender, isso é para eu mandar para outra ia entender do projeto ou ate os parceiros de grupo entender oque esta planejado"
-8. "quero um doc, pdf sem mostrar a conta [omitida] e coisas que não importam"
-9. Texto do grupo descrevendo o projeto, seguido de "Vamos começar o trabalho e planejamento: coloquei a minha chave do groq já no .env.example já esta com o repositorio conectado". A chave foi movida para o `.env` e nunca entrou no repositório.
+1. Texto do grupo descrevendo o projeto, seguido de "Vamos começar o trabalho e planejamento: coloquei a minha chave do groq já no .env.example já esta com o repositorio conectado". A chave foi movida para o `.env` e nunca entrou no repositório.
 
    <details>
    <summary>Ver o texto do grupo</summary>
@@ -184,16 +176,16 @@ Os prompts estão na ordem em que foram enviados, como foram escritos. Tiramos a
 
    </details>
 
-10. "nomes: Thiago Alves Macena ([e-mail omitido]) Henrique Bouwman ([e-mail omitido]) (Alana Cavalcanti [e-mail omitido]) github henrique: https://github.com/henriquebouwman entregue um plano do que precisamos entregar e fazer por partes"
-11. "parte 0 ate 3 esta feita já, avalie para ver se esta bom e se falta algo. não precisa ficar muito complexo"
+2. "nomes: Thiago Alves Macena ([e-mail omitido]) Henrique Bouwman ([e-mail omitido]) (Alana Cavalcanti [e-mail omitido]) github henrique: https://github.com/henriquebouwman entregue um plano do que precisamos entregar e fazer por partes"
+3. "parte 0 ate 3 esta feita já, avalie para ver se esta bom e se falta algo. não precisa ficar muito complexo"
 
 **25/11/2026**
 
-12. "percebi que ao analisar um prato ele ta errando um pouco as gramas para mais, teria como calibrar ou treinar isso?"
+4. "percebi que ao analisar um prato ele ta errando um pouco as gramas para mais, teria como calibrar ou treinar isso?"
 
 **30/11/2026**
 
-13. "subi o slide, mas precisamos finalizar o readme, com a declaracao de IA e reveja se esta tudo certo como o professor pediu"
+5. "subi o slide, mas precisamos finalizar o readme, com a declaracao de IA e reveja se esta tudo certo como o professor pediu"
 
 ## Integrantes
 
