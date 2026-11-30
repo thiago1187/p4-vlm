@@ -8,24 +8,34 @@
 
 | Slides finais | Mudança |
 |---|---|
-| 1 a 5 | Conteúdo original preservado. |
+| 1 a 5 | Conteúdo original preservado. No slide 4, acrescentada a ressalva de que a comparação usa YOLO de classes fixas e CLIP sem modelos auxiliares. |
 | 6 | Configuração do modelo conferida no código. Tempo substituído pela mediana medida de 7,1 s, deixando claro que é da execução local. Retirada a garantia de que o modo JSON assegura uma resposta correta. |
 | 7 | Fluxo original preservado. |
 | 8 | Prompt apresentado como uma proteção que pode falhar. Retirada a garantia de que texto malicioso não consegue alterar o comportamento. |
-| 9 | Exemplo de JSON válido baseado na execução real da pizza. A observação foi abreviada para caber no slide. |
-| 10 | Separação entre validar o JSON e reconhecer corretamente alimentos. Atualizado para 13 testes do código: nove de JSON e quatro de imagens/interface. Corrigido “números positivos” para “não negativos”. |
+| 9 | Exemplo de JSON válido baseado na execução real da pizza. O próprio slide informa que a observação foi abreviada para apresentação. |
+| 10 | Separação entre validar o JSON e reconhecer corretamente alimentos. Atualizado para 13 testes do código: nove de JSON e quatro de imagens/interface. Corrigido “números positivos” para “não negativos”. Esclarecido que a falta de kcal ou a presença de comida não identificada impede o total completo. |
 | 11 | Interface original preservada. A captura demonstra funcionamento, sem ser usada como prova de acurácia. |
-| 12 | Roteiro de demo com arquivos que estão no pacote e uma opção de contexto correto. Incluído plano B com evidências salvas. |
-| 13 e 14 | Exemplos originais preservados, separados da amostra com referência nutricional. |
-| 15 | Nova galeria com as dez fotos Nutrition5k, nomes e crédito. Substitui a antiga tabela que misturava funcionamento do app com acerto do modelo. |
-| 16 | Nova tabela com resultados individuais, kcal de referência, kcal do modelo e erro relativo. |
+| 12 | Roteiro de demo com arquivos que estão no pacote e o mesmo texto de contexto do experimento salvo, incluindo frango e arroz integral. Incluído plano B com evidências salvas. |
+| 13 e 14 | Exemplos originais preservados. Acrescentado aviso visível de que são testes exploratórios do grupo, sem referência nutricional independente para confirmar as kcal. |
+| 15 | Nova galeria com as dez fotos Nutrition5k, nomes e crédito. Substitui a antiga tabela que misturava funcionamento do app com acerto do modelo. Caminhos corrigidos, fotos em exemplos e fontes em exemplos/FONTES.md. |
+| 16 | Tabela com resultados individuais, kcal de referência, kcal do modelo e erro relativo. “Errou” foi substituído pelo erro concreto, troca de frango por peixe nas fotos 1 e 9, inclusão indevida de azeitonas na 2 e de alface na 10. O rodapé explica as referências e as porções subestimadas de amêndoas e milho. |
 | 17 | Dois erros da Alana preservados e reorganizados. Incluída a foto da salada para evidenciar o que aparece e o que foi inventado. |
 | 18 | Tabela de acurácia preenchida: 60% para alimentos e 70% para calorias na margem adotada. Incluídos erro absoluto médio, cobertura e limite da amostra. |
-| 19 | Nova comparação antes/depois das tentativas de melhoria. Informa que a melhora foi parcial e experimental. |
+| 19 | Reorganizado em erro observado, ajuste testado e resultado. Retiradas as abreviações “2/2” e “1/2”. Mostra quais fotos participaram, a mudança de 250 para 350 kcal no frango e o efeito parcial do reforço sobre bife escondido. Explica que 272 kcal correspondem à referência de meia porção da foto 8. O reforço continuou apenas experimental. |
 | 20 | Limitações atualizadas com os problemas observados e a limitação de usar uma amostra pequena de um dataset. |
 | 21 | Encerramento e QR code originais preservados. |
 
 O arquivo final tem **21 slides**. A versão PDF está pronta para projeção. No PPTX, as páginas novas e corrigidas têm texto e tabelas editáveis. As páginas preservadas do PDF original são imagens, pois o arquivo fornecido já era rasterizado.
+
+## Revisão dos 21 slides
+
+Conferimos os slides com o código, os registros das chamadas e os metadados salvos. Os resultados continuam iguais, seis acertos de identificação em dez fotos, sete totais dentro de ±30% da referência, erro absoluto médio de 64,1 kcal e mediana de 7,1 segundos. Esta revisão não executou novas chamadas ao VLM nem alterou o app.
+
+Os ajustes principais foram nos slides 16 e 19. Os outros ajustes de texto esclarecem as limitações e alinham a demonstração com a evidência. A apresentação continua com 21 slides, na mesma ordem e com o mesmo visual.
+
+Para explicar o slide 16, vale destacar que uma foto pode acertar o nome dos alimentos e errar a quantidade. Isso aconteceu com amêndoas e milho. Também pode acontecer o contrário, como na salada 2, que ficou perto das calorias de referência mesmo incluindo azeitonas indevidas.
+
+No slide 19, são dois experimentos diferentes. Primeiro, informamos corretamente que a carne da foto 1 era frango e que o arroz era integral. Depois, testamos um reforço do prompt contra a alegação falsa de bife escondido nas fotos 2 e 8. A salada 2 continuou sem total, e a foto 8 voltou a ter total, mas ainda errou a meia porção. Não apresentar isso como uma correção geral do modelo.
 
 ## Roteiro de 12 a 13 minutos
 
