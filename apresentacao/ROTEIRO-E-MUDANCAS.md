@@ -73,7 +73,7 @@ O ensaio real precisa ser feito pelo grupo. Este roteiro é uma distribuição s
 
 **“Os treze testes provam que a IA acerta?”** Não. Eles verificam o código de leitura, interface e validação. A avaliação do modelo é a de dez fotos e seis chamadas adicionais de experimentos.
 
-**“Quem anotou os acertos?”** A conferência foi assistida por Codex com as imagens e os metadados. Os critérios e as justificativas estão abertos para a equipe revisar. Não houve revisão humana independente ou validação por nutricionista.
+**“Quem anotou os acertos?”** A conferência foi assistida por Codex com as imagens e os metadados. Depois, um integrante do grupo (Henrique) conferiu à mão, foto a foto, cada julgamento. Os critérios e as justificativas estão no repositório. Não houve validação por nutricionista.
 
 ## Entrega
 

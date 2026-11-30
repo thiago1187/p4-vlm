@@ -8,7 +8,7 @@
   "criterio_selecao": "Seleção intencional por variedade, antes de consultar o modelo. Dez fotos diferentes. Excluídos candidatos sem imagem e quinoa com vegetais visíveis não descritos nos metadados.",
   "criterio_alimentos": "Acerto por imagem: todos os componentes principais reconhecidos, sem troca ou inclusão inequívoca de alimento sem apoio visual ou nos metadados. Sinônimos e categorias amplas são aceitos. Espécie de folha, temperos invisíveis e pequenas guarnições não são obrigatórios. Não exige acertar preparo por hipótese. Resposta técnica sem análise conta como falha.",
   "criterio_kcal": "abs(kcal_modelo-kcal_referencia)/kcal_referencia <= 0.30. Total ausente conta como falha e cobertura é informada separadamente.",
-  "anotacao": "Referências e conferência visual inicial por Codex com apoio dos metadados. Não representa validação por nutricionista nem anotação humana independente.",
+  "anotacao": "Referências e conferência visual inicial por Codex com apoio dos metadados. Julgamentos conferidos à mão, foto a foto, por um integrante do grupo (Henrique) em 30/11/2026. Não representa validação por nutricionista.",
   "itens": [
     {
       "id": "dish_1561663580",

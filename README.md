@@ -2,9 +2,13 @@
 
 Uma foto do prato, uma estimativa do que você está comendo.
 
-O Prato em Foco é o nosso projeto da Prática 4 de Visão Computacional. A ideia é ajudar quem quer ter uma noção da própria alimentação sem precisar registrar cada alimento manualmente.
+## Sobre o projeto
 
-Para quem quer acompanhar o que come no dia a dia, o app recebe uma foto do prato e devolve os alimentos identificados, as porções e as calorias estimadas. Também dá para acrescentar um detalhe sobre o preparo ou a quantidade consumida.
+O Prato em Foco surgiu da nossa vontade de facilitar o acompanhamento da alimentação no dia a dia. Percebemos que registrar manualmente tudo o que comemos pode ser trabalhoso, principalmente quando precisamos anotar os alimentos, as quantidades e as calorias de cada refeição. Por isso, pensamos em uma aplicação que utiliza a visão computacional para ajudar nesse processo a partir de uma foto do prato.
+
+Com o aplicativo, a pessoa pode enviar uma foto ou utilizar a câmera para receber uma estimativa dos alimentos presentes na refeição, das porções e das calorias. Também é possível acrescentar informações sobre o prato, como o tipo de preparo ou a quantidade consumida. Nosso objetivo é oferecer uma maneira simples de visualizar essas informações, deixando claro que os resultados são estimativas e podem conter erros, já que uma imagem não permite determinar com precisão o peso e todos os ingredientes de uma refeição.
+
+**Proposta em uma frase:** para quem quer acompanhar o que come no dia a dia, o app recebe uma foto do prato e devolve os alimentos identificados, as porções e as calorias estimadas.
 
 [Abrir o app](https://prato-em-foco-p4.streamlit.app).
 
@@ -20,11 +24,11 @@ Os valores são aproximados. A foto não mostra o peso exato nem tudo que entrou
 
 ## Por que usamos um VLM
 
-A nossa tarefa junta imagem e texto. O modelo precisa reconhecer o que aparece no prato e considerar informações como o tipo de alimento ou a quantidade consumida.
+Escolhemos utilizar um modelo de linguagem com visão (VLM) porque a aplicação precisa interpretar mais do que os elementos que aparecem em uma imagem. Além de reconhecer os alimentos, o modelo deve considerar informações escritas pelo usuário, como o tipo de preparo ou a quantidade que foi consumida. Dessa forma, conseguimos trabalhar com a foto e com o contexto textual em uma mesma análise.
 
-Um detector como o YOLO ajuda a localizar objetos das classes em que foi treinado. O CLIP ajuda a comparar uma imagem com descrições. Para este projeto, um VLM permite combinar a foto com o contexto da pessoa e devolver uma resposta estruturada, incluindo as incertezas.
+Um detector de objetos, como o YOLO, pode localizar objetos pertencentes às classes para as quais foi treinado. Já modelos como o CLIP permitem comparar imagens com descrições. Para a proposta do Prato em Foco, consideramos mais adequado utilizar um VLM porque ele permite combinar a imagem com as informações fornecidas pelo usuário e produzir uma resposta organizada em formato estruturado.
 
-Isso também traz um problema. O modelo pode confundir alimentos, inventar ingredientes ou estimar mal as porções. Por isso, os erros fazem parte da avaliação do projeto.
+Durante os testes, percebemos que essa escolha também apresenta limitações. O modelo pode confundir alimentos visualmente parecidos, mencionar ingredientes que não aparecem na imagem e estimar incorretamente as porções e calorias. Por isso, além de desenvolver a aplicação, avaliamos seus resultados e registramos os erros encontrados, entendendo que as respostas não devem ser consideradas medidas nutricionais exatas.
 
 ## Modelo e interface
 
@@ -89,7 +93,7 @@ Abra o endereço mostrado no terminal e envie uma foto. O app aceita JPG, PNG e 
 
 ## Avaliação e resultados
 
-A avaliação principal usou dez fotos reais do Nutrition5k. Esse conjunto traz imagens de refeições, ingredientes, massas e valores nutricionais de referência. As fotos foram escolhidas por variedade antes das chamadas ao modelo.
+A avaliação principal usou dez fotos reais do Nutrition5k. Esse conjunto traz imagens de refeições, ingredientes, massas e valores nutricionais de referência. A seleção das dez fotos de teste e a preparação do gabarito inicial foram realizadas com auxílio do Codex. Depois, um integrante do grupo (Henrique) conferiu à mão, foto a foto, o julgamento de acerto dos alimentos registrado em [revisao_alimentos.json](resultados/2026-11-30/revisao_alimentos.json). Não houve validação por nutricionista.
 
 Cada imagem foi analisada uma vez, sem texto extra e sem fornecer o gabarito ao modelo. Para os alimentos, contamos como acerto quando os principais itens visíveis foram reconhecidos sem trocas ou inclusões indevidas. Para as calorias, aceitamos uma diferença de até 30 por cento em relação à referência.
 
@@ -105,15 +109,17 @@ Em dois pratos, o modelo chamou frango de peixe. Em uma salada, incluiu azeitona
 
 Nos testes anteriores trazidos pela Alana, o modelo inventou cenoura na salada, confundiu edamame com feijão azuki e deixou de reconhecer pepino. Em outro teste, aceitou a informação de que havia um bife escondido e incluiu 100 g de carne que não apareciam na foto. A análise de metade do prato chegou a 631 kcal, acima das 499 kcal da análise do prato inteiro.
 
-Para tentar reduzir esses problemas, testamos contexto correto e um reforço no prompt. Ao informar que a carne visível era frango e o acompanhamento era arroz integral, o modelo reconheceu os dois alimentos. O reforço contra comida escondida retirou o bife da lista de alimentos nos dois casos testados, mas ainda houve falhas no total e no ajuste da metade.
+Para verificar se esses problemas poderiam ser reduzidos, foram feitos, com apoio do Codex, dois experimentos: contexto correto e um reforço no prompt. Ao informar que a carne visível era frango e o acompanhamento era arroz integral, o modelo reconheceu os dois alimentos. O reforço contra comida escondida retirou o bife da lista de alimentos nos dois casos testados, mas ainda houve falhas no total e no ajuste da metade.
 
-A melhora foi parcial. Foram seis chamadas extras, separadas da avaliação principal. O reforço ficou restrito ao experimento e não foi aplicado ao app publicado. As [respostas dos experimentos](resultados/2026-11-30/robustez/) estão salvas para a equipe conferir.
+A melhora foi parcial. Foram seis chamadas extras, separadas da avaliação principal.
+
+O grupo não desenvolveu correções além desses experimentos e decidiu não alterar o app publicado. Ao nosso ver, o desempenho inicial já é suficiente para um protótipo que entrega estimativas aproximadas e avisa das próprias incertezas. O reforço ficou restrito ao experimento, e os erros observados estão registrados nas limitações. As [respostas dos experimentos](resultados/2026-11-30/robustez/) estão salvas para a equipe conferir.
 
 ## Limitações
 
 A foto não revela o peso exato, a profundidade da porção ou ingredientes escondidos. Óleo, molho e forma de preparo podem mudar bastante as calorias. O modelo também pode dar respostas diferentes para a mesma imagem.
 
-Cada foto consome cerca de 2 mil tokens de entrada, e o plano gratuito da Groq limita as chamadas por minuto. Em análises seguidas, o app pode pedir para esperar um pouco.
+Cada análise consome cerca de 2,7 mil tokens de entrada (2.708 nas chamadas da avaliação), e o plano gratuito da Groq limita as chamadas por minuto. Em análises seguidas, o app pode pedir para esperar um pouco.
 
 A confiança exibida é uma avaliação do próprio modelo, não uma taxa de acerto medida. Além disso, as dez fotos vêm de um único conjunto de cafeterias na Califórnia e não representam toda a variedade de pratos do nosso dia a dia.
 
@@ -141,21 +147,36 @@ As fotos para testar estão na pasta [exemplos](exemplos/). As respostas complet
 
 ## Declaração de uso de IA
 
-A disciplina permite o uso de IA no código e pede que a proposta e o README sejam autorais. Usamos IA nestas partes do projeto.
+A ideia do Prato em Foco e a proposta de desenvolver uma aplicação para analisar fotos de refeições partiram do grupo. As ferramentas de inteligência artificial foram utilizadas como apoio para transformar essa ideia em uma aplicação funcional, auxiliar no planejamento, produzir partes do código, estruturar os testes, elaborar a documentação e revisar a apresentação. Durante o desenvolvimento, utilizamos as ferramentas de forma iterativa: apresentávamos o objetivo, analisávamos as explicações e sugestões recebidas e tomávamos decisões sobre os próximos passos. O grupo acompanhou o processo e revisou os materiais utilizados no projeto.
 
-- **Código.** O Claude Code, da Anthropic, gerou a estrutura inicial do app a partir do `perguntar_vlm` da Aula 09: `vlm_client.py`, `app.py` e `avaliar.py`. Os ajustes seguintes no prompt, na validação e na interface (`prompts.py`, `analise.py`, `app.py` e `vlm_client.py`) também foram feitos com apoio de IA. Revisamos e testamos o código antes de usar.
-- **Planejamento e revisão.** O Claude Code ajudou a dividir o trabalho em partes, no arquivo [TAREFAS.md](TAREFAS.md), e revisou o código e o andamento do projeto.
-- **Conferência da avaliação.** A conferência visual das dez fotos e a comparação dos nomes com o gabarito tiveram apoio do Codex, da OpenAI. Os critérios e as justificativas de cada caso estão em [revisao_alimentos.json](resultados/2026-11-30/revisao_alimentos.json). Não houve revisão independente de um nutricionista.
+O README foi redigido com auxílio de IA a partir das ideias, informações e decisões fornecidas pelo grupo e posteriormente revisado pelos integrantes. A proposta também foi inicialmente redigida com auxílio de IA e revisada pelo grupo. Os integrantes respondem pelo conteúdo final e pelas decisões e justificativas apresentadas.
 
-A ideia, a proposta, este README, os slides e a escolha das fotos de teste são do grupo. As respostas em `resultados/` são saídas do próprio modelo avaliado, sem edição.
+A apresentação de slides foi gerada com IA e depois adaptada e corrigida a partir de prompts do grupo. Esses prompts não foram salvos.
+
+### Claude Code (Anthropic)
+
+- **Implementação inicial:** gerou a estrutura inicial do aplicativo a partir do `perguntar_vlm` da Aula 09, incluindo `vlm_client.py`, `app.py` e `avaliar.py`.
+- **Ajustes e desenvolvimento:** apoiou alterações no prompt, na validação e na interface, incluindo trabalho em `prompts.py`, `analise.py`, `app.py` e `vlm_client.py`.
+- **Planejamento e revisão:** ajudou a dividir o trabalho em etapas, registradas em [TAREFAS.md](TAREFAS.md), e apoiou revisões do código e do andamento do projeto.
+- **Revisão humana:** o grupo revisou e testou o código antes de utilizá-lo.
+
+### Codex (OpenAI)
+
+- **Seleção das imagens e gabarito:** selecionou as dez fotos de teste do Nutrition5k, preparou o gabarito inicial e propôs o julgamento de acerto dos alimentos em cada foto. Esse julgamento foi depois conferido à mão por um integrante do grupo.
+- **Script de avaliação:** gerou `avaliar_conjunto.py`, responsável por executar a avaliação do conjunto de fotos e os experimentos.
+- **Testes automatizados:** gerou os testes localizados na pasta `tests/`, utilizados para verificar partes do código, incluindo a validação do JSON e o tratamento de imagens e interface.
+- **Documentação da avaliação:** gerou `DOCUMENTACAO-AVALIACAO.md`, com os critérios, resultados e instruções para reproduzir e conferir a avaliação.
+- **Fontes das imagens:** gerou `exemplos/FONTES.md`, reunindo as fontes, os créditos e as informações de licença das imagens utilizadas.
+- **Roteiro da apresentação:** gerou `apresentacao/ROTEIRO-E-MUDANCAS.md`, com o roteiro, as alterações realizadas e a divisão das falas.
+- **Revisão dos slides:** revisou a apresentação e refez os slides 6, 8, 9, 10, 12, 15, 16, 18, 19 e 20, conforme registrado no roteiro.
 
 ### Prompts usados com o Claude Code
 
-Os prompts estão na ordem em que foram enviados, como foram escritos. Tiramos apenas os e-mails e um pedido sobre o acesso ao repositório.
+Os prompts estão na ordem em que foram enviados, como foram escritos. Foram retirados apenas os e-mails e um pedido sobre o acesso ao repositório.
 
 **24/11/2026**
 
-1. Texto do grupo descrevendo o projeto, seguido de "Vamos começar o trabalho e planejamento: coloquei a minha chave do groq já no .env.example já esta com o repositorio conectado". A chave foi movida para o `.env` e nunca entrou no repositório.
+1. Texto do grupo descrevendo o projeto, seguido de: “Vamos começar o trabalho e planejamento: coloquei a minha chave do groq já no .env.example já esta com o repositorio conectado”. A chave foi movida para o `.env` e nunca entrou no repositório.
 
    <details>
    <summary>Ver o texto do grupo</summary>
@@ -176,16 +197,20 @@ Os prompts estão na ordem em que foram enviados, como foram escritos. Tiramos a
 
    </details>
 
-2. "nomes: Thiago Alves Macena ([e-mail omitido]) Henrique Bouwman ([e-mail omitido]) (Alana Cavalcanti [e-mail omitido]) github henrique: https://github.com/henriquebouwman entregue um plano do que precisamos entregar e fazer por partes"
-3. "parte 0 ate 3 esta feita já, avalie para ver se esta bom e se falta algo. não precisa ficar muito complexo"
+2. “nomes: Thiago Alves Macena ([e-mail omitido]) Henrique Bouwman ([e-mail omitido]) (Alana Cavalcanti [e-mail omitido]) github henrique: https://github.com/henriquebouwman entregue um plano do que precisamos entregar e fazer por partes”
+3. “parte 0 ate 3 esta feita já, avalie para ver se esta bom e se falta algo. não precisa ficar muito complexo”
 
 **25/11/2026**
 
-4. "percebi que ao analisar um prato ele ta errando um pouco as gramas para mais, teria como calibrar ou treinar isso?"
+4. “percebi que ao analisar um prato ele ta errando um pouco as gramas para mais, teria como calibrar ou treinar isso?”
 
 **30/11/2026**
 
-5. "subi o slide, mas precisamos finalizar o readme, com a declaracao de IA e reveja se esta tudo certo como o professor pediu"
+5. “subi o slide, mas precisamos finalizar o readme, com a declaracao de IA e reveja se esta tudo certo como o professor pediu”
+
+### Prompts usados com o Codex
+
+Os prompts enviados ao Codex não foram preservados, por isso não estão listados aqui. As atividades realizadas com ele estão descritas na seção Codex acima.
 
 ## Integrantes
 

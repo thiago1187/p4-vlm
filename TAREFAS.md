@@ -12,11 +12,11 @@
 
 ## O que precisa estar entregue em 30/11
 - [ ] Link do repositório GitHub no Classroom
-- [ ] `README.md` escrito pelo grupo: problema, usuário, modelo/API, como rodar, por que Streamlit, declaração de uso de IA
-- [ ] `app.py` + `requirements.txt` + `.env.example` (sem chave!)
-- [ ] Prints ou vídeo curto do app
-- [ ] Tabela de avaliação com 5+ fotos reais (`avaliacao.csv`)
-- [ ] Slides
+- [x] `README.md` (redigido com auxílio de IA e revisado pelo grupo, conforme a declaração): problema, usuário, modelo/API, como rodar, por que Streamlit, declaração de uso de IA
+- [x] `app.py` + `requirements.txt` + `.env.example` (sem chave!)
+- [x] Prints ou vídeo curto do app
+- [x] Tabela de avaliação com 5+ fotos reais (`avaliacao.csv`)
+- [x] Slides
 - [ ] Apresentação com demo ao vivo, prompt, JSON e pelo menos 2 erros reais do modelo
 
 ---
@@ -46,26 +46,26 @@
 - [x] Aviso "resultado aproximado" e lista do que não foi identificado
 - [x] JSON completo escondido em "ver detalhes"
 - [x] Mensagens de erro claras (sem chave, sem internet, JSON inválido, limite de uso)
-- [ ] Prints ou vídeo curto do app funcionando
+- [x] Prints ou vídeo curto do app funcionando
 
 ## Parte 4 · Testes (Alana, qua 25 a sex 27)
-- [ ] Tirar 6 a 8 fotos reais de pratos em `exemplos/` (incluir 1 ou 2 comidas com tabela nutricional)
-- [ ] `python avaliar.py rodar` → preencher à mão `esperado` e `acertou` no `avaliacao.csv`
-- [ ] Critério: *alimentos* acertou se reconheceu os principais itens · *kcal_total* acertou se ficou até ±30%
-- [ ] `python avaliar.py acuracia` → tabela de acurácia por campo
-- [ ] Separar 2 erros reais e testar uma correção (ex.: garfo ao lado como referência, texto complementar)
+- [x] Fotos de teste em `exemplos/`: usamos dez fotos reais do Nutrition5k, com referência nutricional (ver `exemplos/FONTES.md`)
+- [x] Avaliação executada com `avaliar_conjunto.py`; gabarito inicial do Codex, conferido à mão por Henrique
+- [x] Critério: *alimentos* acertou se reconheceu os principais itens · *kcal_total* acertou se ficou até ±30%
+- [x] `python avaliar.py acuracia` → tabela de acurácia por campo
+- [x] Separar erros reais e testar correções (contexto correto e reforço de prompt, em `resultados/2026-11-30/robustez/`)
 - [ ] Extra opcional: rodar a mesma foto 3 vezes e ver se as calorias mudam
 
 ## Parte 5 · README e slides (todos, sex 27 a sáb 28)
-- [ ] README escrito pelo grupo (Alana puxa; o Claude só ajuda a organizar e revisar)
-- [ ] Slides, cada um faz os da sua parte:
+- [x] README redigido com auxílio de IA e revisado pelo grupo
+- [x] Slides (gerados com IA e adaptados pelo grupo):
   1. Problema e usuário · 2. Por que VLM · 3. Prompt e JSON (Thiago)
   4. Demo ao vivo (Henrique)
   5. Acurácia · 6. Erros reais e o que fizemos · 7. Limitações (Alana)
 
 ## Parte 6 · Ensaio e entrega (todos, dom 29 a seg 30)
 - [ ] Ensaio cronometrado (10 a 15 min)
-- [ ] Rodar o app do zero com `pip install -r requirements.txt` para garantir que funciona
+- [x] Rodar o app do zero com `pip install -r requirements.txt` para garantir que funciona
 - [ ] Último push e link no Classroom
 - [ ] Plano B da demo: prints/vídeo, caso a internet ou a API falhe na hora
 

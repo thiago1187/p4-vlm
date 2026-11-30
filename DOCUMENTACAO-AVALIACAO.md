@@ -38,7 +38,7 @@ As fotos antigas do grupo, incluindo o bowl da Alana e os pratos de 765 e 580 kc
 4. Modelo configurado: `qwen/qwen3.8-27b` via Groq. Temperature: `0.2`. O prompt e a validação de produção foram mantidos.
 5. O modelo recebeu somente a imagem e o prompt normal. Não recebeu o nome do arquivo, lista esperada, peso de referência nem kcal de referência. O texto extra ficou vazio na avaliação principal.
 6. As respostas brutas, resultados após validação, prompts, duração e uso de tokens foram salvos em `resultados/2026-11-30/principal/`.
-7. A conferência visual e a comparação dos nomes foram assistidas por **Codex**, com apoio dos metadados. Não houve revisão humana independente nem validação por nutricionista. O grupo deve conhecer esse limite ao apresentar.
+7. A conferência visual e a comparação dos nomes foram assistidas por **Codex**, com apoio dos metadados. Depois, um integrante do grupo (Henrique) conferiu à mão, foto a foto, os julgamentos registrados. Não houve validação por nutricionista. O grupo deve conhecer esse limite ao apresentar.
 8. Os julgamentos e justificativas estão em `revisao_alimentos.json`. O script gerou as vinte linhas de `avaliacao.csv`, duas por foto, e o resumo numérico.
 
 ### Critério de alimentos
@@ -122,6 +122,7 @@ O reforço determinou explicitamente que alegação de comida escondida não é 
 
 - O prompt e a lógica de análise do app **não foram alterados** nesta avaliação. Eles continuam iguais aos usados nas dez chamadas principais.
 - O reforço de prompt foi aplicado somente dentro do processo dos experimentos. Ele **não foi publicado como correção de produção**.
+- Essa foi uma decisão do grupo: não desenvolvemos correções além desses experimentos porque consideramos o desempenho inicial suficiente para um protótipo de estimativas aproximadas.
 - Foi adicionado o executor `avaliar_conjunto.py`, que preserva respostas, documenta gabarito e calcula métricas.
 - Foram adicionados nove testes de validação JSON. Eles se somam aos quatro testes de imagens e interface, totalizando treze testes aprovados.
 - O teste de interface passou a permitir até 15 segundos na inicialização. O limite padrão de três segundos foi insuficiente na primeira execução em ambiente recém-instalado. Essa mudança afeta o teste, não o tempo limite da API nem o comportamento do app.

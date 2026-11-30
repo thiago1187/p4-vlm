@@ -3,9 +3,9 @@
   "alimentos_acertos": 6,
   "kcal_acertos": 7,
   "kcal_cobertura": 10,
-  "mae_kcal": 64.0862015,
+  "mae_kcal": 64.08620150000002,
   "mape": 0.1878642176305668,
-  "anotacao": "Referências e conferência visual inicial por Codex com apoio dos metadados. Não representa validação por nutricionista nem anotação humana independente.",
+  "anotacao": "Referências e conferência visual inicial por Codex com apoio dos metadados. Julgamentos conferidos à mão, foto a foto, por um integrante do grupo (Henrique) em 30/11/2026. Não representa validação por nutricionista.",
   "detalhes": [
     {
       "imagem": "exemplos/01_frango_arroz.png",
