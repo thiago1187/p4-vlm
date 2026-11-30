@@ -1,1 +1,21 @@
 imagem,campo,vlm,esperado,acertou
+01_frango_arroz.png,alimentos,"[""Arroz"", ""Peixe assado""]","[""frango"", ""arroz""]",0
+01_frango_arroz.png,kcal_total,250.0,432.063416,0
+02_salada_grao_bico.png,alimentos,"[""Salada de folhas verdes (mix de folhas)"", ""Grão-de-bico"", ""Cebola roxa"", ""Azeitonas pretas"", ""Pepino"", ""Cenoura""]","[""folhas verdes"", ""grão-de-bico"", ""pepino""]",0
+02_salada_grao_bico.png,kcal_total,263.0,268.266998,1
+03_peixe_vagem_salada.png,alimentos,"[""Vagem"", ""Peixe assado"", ""Arroz"", ""Salada de folhas verdes""]","[""peixe"", ""vagem"", ""folhas verdes""]",1
+03_peixe_vagem_salada.png,kcal_total,330.0,291.914032,1
+04_ovos_bacon_brocolis.png,alimentos,"[""Brócolis"", ""Bacon"", ""Ovos mexidos""]","[""ovos"", ""bacon"", ""brócolis""]",1
+04_ovos_bacon_brocolis.png,kcal_total,334.0,280.799988,1
+05_pera_amendoas.png,alimentos,"[""Amêndoas"", ""Pera""]","[""pera"", ""amêndoas""]",1
+05_pera_amendoas.png,kcal_total,262.0,467.613037,0
+06_pizza_pepperoni.png,alimentos,"[""Fatia de pizza de pepperoni""]","[""pizza de pepperoni""]",1
+06_pizza_pepperoni.png,kcal_total,280.0,293.279999,1
+07_milho_espiga.png,alimentos,"[""Milho cozido""]","[""milho""]",1
+07_milho_espiga.png,kcal_total,66.0,114.587997,0
+08_pizza_arroz_vegetais.png,alimentos,"[""Feijão verde"", ""Salada de folhas verdes"", ""Arroz amarelo"", ""Fatias de pizza""]","[""pizza"", ""arroz"", ""vagem"", ""folhas verdes""]",1
+08_pizza_arroz_vegetais.png,kcal_total,571.0,544.311523,1
+09_frango_abacate_salada.png,alimentos,"[""Abacate"", ""Salada de folhas verdes, tomate e pimentão"", ""Peixe empanado""]","[""frango"", ""abacate"", ""folhas verdes"", ""tomate"", ""pimentão""]",0
+09_frango_abacate_salada.png,kcal_total,500.0,531.260986,1
+10_frango_couveflor_batata.png,alimentos,"[""Salada de folhas verdes (rúcula e alface)"", ""Frango grelhado"", ""Couve-flor cozida"", ""Batatas cozidas""]","[""frango"", ""couve-flor"", ""batata"", ""folhas verdes""]",0
+10_frango_couveflor_batata.png,kcal_total,402.0,365.184875,1

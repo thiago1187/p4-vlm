@@ -1,0 +1,12 @@
+{
+  "instalacao_limpa": "requirements.txt instalado em ambiente novo; após ajustar o timeout do teste de interface, 13 testes e pip check aprovados",
+  "testes_codigo": 13,
+  "testes_imagem": 4,
+  "testes_json": 9,
+  "n_chamadas_principais": 10,
+  "n_chamadas_extras": 6,
+  "mediana_s": 7.1135,
+  "modelo": "qwen/qwen3.8-27b",
+  "temperature": 0.2,
+  "observacao": "Sem alteração do prompt ou da lógica do app. O reforço de prompt foi aplicado somente no processo de avaliação."
+}

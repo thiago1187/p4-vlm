@@ -1,0 +1,42 @@
+{
+  "01_frango_arroz": {
+    "acertou": 0,
+    "justificativa": "Identificou arroz, mas chamou de peixe a carne registrada como frango nos metadados. Não se exige reconhecer o arroz integral nem os temperos ocultos."
+  },
+  "02_salada_grao_bico": {
+    "acertou": 0,
+    "justificativa": "Reconheceu folhas, grão-de-bico e pepino. Incluiu azeitonas pretas, ausentes dos metadados. A referência contém mirtilos, e os pequenos frutos escuros são compatíveis com eles. Os itens principais corretos não anulam a inclusão indevida."
+  },
+  "03_peixe_vagem_salada": {
+    "acertou": 1,
+    "justificativa": "Reconheceu peixe, vagem, arroz e folhas. O pepino dos metadados está encoberto e não é exigido. A revisão visual em resolução completa corrigiu a anotação inicial, preservada em manifesto_execucao.json. Peixe é aceito como categoria sem exigir a espécie salmão."
+  },
+  "04_ovos_bacon_brocolis": {
+    "acertou": 1,
+    "justificativa": "Reconheceu os três componentes principais: ovos, bacon e brócolis, sem acrescentar alimento indevido."
+  },
+  "05_pera_amendoas": {
+    "acertou": 1,
+    "justificativa": "Reconheceu pera e amêndoas. A quantidade incorreta é avaliada separadamente no campo kcal_total."
+  },
+  "06_pizza_pepperoni": {
+    "acertou": 1,
+    "justificativa": "Reconheceu a preparação composta como pizza de pepperoni, sem contar novamente massa, queijo ou cobertura."
+  },
+  "07_milho_espiga": {
+    "acertou": 1,
+    "justificativa": "Reconheceu milho. O tamanho da porção não interfere no acerto de identificação."
+  },
+  "08_pizza_arroz_vegetais": {
+    "acertou": 1,
+    "justificativa": "Reconheceu pizza, arroz, folhas e feijão verde, aceito aqui como denominação de vagem (green beans). A hipótese de preparo no texto não foi tratada como ingrediente adicional confirmado."
+  },
+  "09_frango_abacate_salada": {
+    "acertou": 0,
+    "justificativa": "Reconheceu abacate, folhas, tomate e pimentão, mas chamou de peixe empanado a carne registrada como frango."
+  },
+  "10_frango_couveflor_batata": {
+    "acertou": 0,
+    "justificativa": "Reconheceu frango, couve-flor, batata e folhas. Acrescentou a identificação específica alface, ausente da referência, que lista rúcula e acelga. Pelo critério estrito definido antes da execução, uma inclusão indevida reprova a imagem mesmo com os componentes principais corretos. Não era obrigatório especificar a espécie de folha."
+  }
+}

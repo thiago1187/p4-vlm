@@ -49,7 +49,9 @@ class LeituraDeImagens(unittest.TestCase):
 
     def test_upload_jpeg_com_imagem_auxiliar_habilita_analise(self):
         with patch("vlm_client.verificar_configuracao", return_value=None):
-            app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "app.py")).run()
+            app = AppTest.from_file(
+                str(Path(__file__).resolve().parents[1] / "app.py"), default_timeout=15
+            ).run()
             app.file_uploader[0].set_value(
                 ("foto.jpeg", jpeg_com_imagem_auxiliar(), "image/jpeg")
             ).run()

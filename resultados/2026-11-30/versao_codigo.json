@@ -1,0 +1,9 @@
+{
+  "inicio": "2026-11-30T11:37:42.932314-03:00",
+  "sha256": {
+    "analise.py": "7b4dffc4d29e68a196a65c77c4dfd31b1fbe2caf1ae036c23d8af9d8d2f5b2fa",
+    "prompts.py": "c31a9417a84e58b16dae79fe27288218ba97d12309352073623aea7eb62a15d3",
+    "vlm_client.py": "f710cbbefca7549c16a833a06ccae8ee9a7dd11ee865af30bb5a11f73578f6ad",
+    "avaliar_conjunto.py": "f6c0d0691ad608dfe5bc2400f1aa471e3335f8745a88f82da3b169119a0817c1"
+  }
+}

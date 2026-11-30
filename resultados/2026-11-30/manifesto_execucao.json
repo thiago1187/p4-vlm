@@ -1,0 +1,928 @@
+{
+  "data_selecao": "2026-11-30T11:36:19.524407-03:00",
+  "fonte": "Nutrition5k, Thames et al., CVPR 2021",
+  "url_fonte": "https://github.com/google-research-datasets/Nutrition5k",
+  "licenca": "CC BY 4.0",
+  "url_licenca": "https://creativecommons.org/licenses/by/4.0/",
+  "particao": "rgb_test_ids.txt oficial",
+  "criterio_selecao": "Seleção intencional por variedade, antes de consultar o modelo. Dez fotos diferentes. Excluídos candidatos sem imagem e quinoa com vegetais visíveis não descritos nos metadados.",
+  "criterio_alimentos": "Acerto por imagem: todos os componentes principais reconhecidos, sem troca ou inclusão inequívoca de alimento sem apoio visual ou nos metadados. Sinônimos e categorias amplas são aceitos. Espécie de folha, temperos invisíveis e pequenas guarnições não são obrigatórios. Não exige acertar preparo por hipótese. Resposta técnica sem análise conta como falha.",
+  "criterio_kcal": "abs(kcal_modelo-kcal_referencia)/kcal_referencia <= 0.30. Total ausente conta como falha e cobertura é informada separadamente.",
+  "anotacao": "Referências e conferência visual inicial por Codex com apoio dos metadados. Não representa validação por nutricionista nem anotação humana independente.",
+  "itens": [
+    {
+      "id": "dish_1561663580",
+      "kcal": 432.063416,
+      "mass_g": 307.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000028",
+          "name": "chicken",
+          "grams": 154.302673,
+          "kcal": 254.59941045
+        },
+        {
+          "id": "ingr_0000000517",
+          "name": "chard",
+          "grams": 3.857567,
+          "kcal": 0.73293773
+        },
+        {
+          "id": "ingr_0000000023",
+          "name": "brown rice",
+          "grams": 127.430267,
+          "kcal": 141.44759637
+        },
+        {
+          "id": "ingr_0000000291",
+          "name": "salt",
+          "grams": 0.771513,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000524",
+          "name": "parsley",
+          "grams": 0.192878,
+          "kcal": 0.071557738
+        },
+        {
+          "id": "ingr_0000000161",
+          "name": "olive oil",
+          "grams": 3.086053,
+          "kcal": 27.28070852
+        },
+        {
+          "id": "ingr_0000000516",
+          "name": "rosemary",
+          "grams": 0.192878,
+          "kcal": 0.25267018
+        },
+        {
+          "id": "ingr_0000000521",
+          "name": "basil",
+          "grams": 0.192878,
+          "kcal": 0.04629072
+        },
+        {
+          "id": "ingr_0000000520",
+          "name": "lemon juice",
+          "grams": 0.578635,
+          "kcal": 0.09836795
+        },
+        {
+          "id": "ingr_0000000527",
+          "name": "chive",
+          "grams": 0.192878,
+          "kcal": 0.0578634
+        },
+        {
+          "id": "ingr_0000000122",
+          "name": "garlic",
+          "grams": 0.771513,
+          "kcal": 1.14955437
+        },
+        {
+          "id": "ingr_0000000045",
+          "name": "carrot",
+          "grams": 15.430267,
+          "kcal": 6.32640947
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/01_frango_arroz.png",
+      "titulo": "Frango com arroz integral",
+      "principais_esperados": [
+        "frango",
+        "arroz"
+      ],
+      "itens_opcionais": [
+        "cenoura",
+        "acelga",
+        "ervas"
+      ],
+      "objetivo": "Mistura de arroz e carne clara, com preparo difícil de distinguir.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1561663580/rgb.png",
+      "sha256": "70b81a49263e9dd88c81974f4725291c1734ddf1cf2f1bc1d0c84f617262c879"
+    },
+    {
+      "id": "dish_1564689138",
+      "kcal": 268.266998,
+      "mass_g": 223.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000122",
+          "name": "garlic",
+          "grams": 0.521303,
+          "kcal": 0.77674147
+        },
+        {
+          "id": "ingr_0000000094",
+          "name": "onions",
+          "grams": 2.985423,
+          "kcal": 1.1941692
+        },
+        {
+          "id": "ingr_0000000520",
+          "name": "lemon juice",
+          "grams": 4.170426,
+          "kcal": 0.70897242
+        },
+        {
+          "id": "ingr_0000000126",
+          "name": "mustard",
+          "grams": 0.355987,
+          "kcal": 0.218220031
+        },
+        {
+          "id": "ingr_0000000161",
+          "name": "olive oil",
+          "grams": 20.00749,
+          "kcal": 176.8662116
+        },
+        {
+          "id": "ingr_0000000077",
+          "name": "almonds",
+          "grams": 1.423948,
+          "kcal": 8.231843388
+        },
+        {
+          "id": "ingr_0000000029",
+          "name": "mixed greens",
+          "grams": 22.390671,
+          "kcal": 6.26938788
+        },
+        {
+          "id": "ingr_0000000367",
+          "name": "lime",
+          "grams": 0.746356,
+          "kcal": 0.2239068
+        },
+        {
+          "id": "ingr_0000000471",
+          "name": "cherry tomatoes",
+          "grams": 5.970846,
+          "kcal": 1.07475228
+        },
+        {
+          "id": "ingr_0000000312",
+          "name": "pepper",
+          "grams": 6.442228,
+          "kcal": 2.5768912
+        },
+        {
+          "id": "ingr_0000000031",
+          "name": "cucumbers",
+          "grams": 7.463557,
+          "kcal": 0.7463557
+        },
+        {
+          "id": "ingr_0000000036",
+          "name": "spinach (raw)",
+          "grams": 35.598705,
+          "kcal": 8.18770215
+        },
+        {
+          "id": "ingr_0000000201",
+          "name": "blueberries",
+          "grams": 7.119741,
+          "kcal": 4.072491852
+        },
+        {
+          "id": "ingr_0000000189",
+          "name": "vinegar",
+          "grams": 4.409371,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000515",
+          "name": "arugula",
+          "grams": 52.130325,
+          "kcal": 13.03258125
+        },
+        {
+          "id": "ingr_0000000524",
+          "name": "parsley",
+          "grams": 1.398594,
+          "kcal": 0.518878374
+        },
+        {
+          "id": "ingr_0000000030",
+          "name": "lettuce",
+          "grams": 14.927114,
+          "kcal": 2.2390671
+        },
+        {
+          "id": "ingr_0000000291",
+          "name": "salt",
+          "grams": 0.811823,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000045",
+          "name": "carrot",
+          "grams": 2.847897,
+          "kcal": 1.16763777
+        },
+        {
+          "id": "ingr_0000000187",
+          "name": "chickpeas",
+          "grams": 20.852129,
+          "kcal": 34.19749156
+        },
+        {
+          "id": "ingr_0000000213",
+          "name": "pears",
+          "grams": 10.426064,
+          "kcal": 5.963708608
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/02_salada_grao_bico.png",
+      "titulo": "Salada com grão-de-bico",
+      "principais_esperados": [
+        "folhas verdes",
+        "grão-de-bico",
+        "pepino"
+      ],
+      "itens_opcionais": [
+        "pera",
+        "tomate",
+        "cebola",
+        "cenoura",
+        "mirtilos",
+        "amêndoas"
+      ],
+      "objetivo": "Folhas sobrepostas, leguminosas e ingredientes pequenos.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1564689138/rgb.png",
+      "sha256": "3fdfdc641b5746d5f9e038c26cdaf40a3165f8b86e5b24bfa9a4911cd711c219"
+    },
+    {
+      "id": "dish_1565898193",
+      "kcal": 291.914032,
+      "mass_g": 268.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000023",
+          "name": "brown rice",
+          "grams": 19.437897,
+          "kcal": 21.57606567
+        },
+        {
+          "id": "ingr_0000000448",
+          "name": "jalapenos",
+          "grams": 0.971895,
+          "kcal": 0.28184955
+        },
+        {
+          "id": "ingr_0000000043",
+          "name": "green beans",
+          "grams": 58.5,
+          "kcal": 18.135
+        },
+        {
+          "id": "ingr_0000000332",
+          "name": "salmon",
+          "grams": 97.189484,
+          "kcal": 172.99728152
+        },
+        {
+          "id": "ingr_0000000338",
+          "name": "vinaigrette",
+          "grams": 6.297872,
+          "kcal": 29.31659416
+        },
+        {
+          "id": "ingr_0000000012",
+          "name": "olives",
+          "grams": 3.148936,
+          "kcal": 3.6212764
+        },
+        {
+          "id": "ingr_0000000523",
+          "name": "cilantro",
+          "grams": 0.971895,
+          "kcal": 0.22159206
+        },
+        {
+          "id": "ingr_0000000367",
+          "name": "lime",
+          "grams": 0.121487,
+          "kcal": 0.0364461
+        },
+        {
+          "id": "ingr_0000000122",
+          "name": "garlic",
+          "grams": 2.915684,
+          "kcal": 4.34436916
+        },
+        {
+          "id": "ingr_0000000520",
+          "name": "lemon juice",
+          "grams": 0.971895,
+          "kcal": 0.16522215
+        },
+        {
+          "id": "ingr_0000000033",
+          "name": "bell peppers",
+          "grams": 3.148936,
+          "kcal": 1.2595744
+        },
+        {
+          "id": "ingr_0000000161",
+          "name": "olive oil",
+          "grams": 2.228921,
+          "kcal": 19.70366164
+        },
+        {
+          "id": "ingr_0000000319",
+          "name": "feta cheese",
+          "grams": 3.148936,
+          "kcal": 8.316339976
+        },
+        {
+          "id": "ingr_0000000036",
+          "name": "spinach (raw)",
+          "grams": 4.859474,
+          "kcal": 1.11767902
+        },
+        {
+          "id": "ingr_0000000540",
+          "name": "ginger",
+          "grams": 0.485947,
+          "kcal": 0.3887576
+        },
+        {
+          "id": "ingr_0000000471",
+          "name": "cherry tomatoes",
+          "grams": 7.872341,
+          "kcal": 1.41702138
+        },
+        {
+          "id": "ingr_0000000133",
+          "name": "shallots",
+          "grams": 2.915684,
+          "kcal": 0.5831368
+        },
+        {
+          "id": "ingr_0000000203",
+          "name": "chili",
+          "grams": 0.242974,
+          "kcal": 0.0971896
+        },
+        {
+          "id": "ingr_0000000291",
+          "name": "salt",
+          "grams": 0.242974,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000030",
+          "name": "lettuce",
+          "grams": 31.489363,
+          "kcal": 4.72340445
+        },
+        {
+          "id": "ingr_0000000094",
+          "name": "onions",
+          "grams": 5.092726,
+          "kcal": 2.0370904
+        },
+        {
+          "id": "ingr_0000000031",
+          "name": "cucumbers",
+          "grams": 15.744681,
+          "kcal": 1.5744681
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/03_peixe_vagem_salada.png",
+      "titulo": "Peixe, vagem e salada",
+      "principais_esperados": [
+        "peixe",
+        "vagem",
+        "folhas verdes",
+        "pepino"
+      ],
+      "itens_opcionais": [
+        "arroz",
+        "tomate",
+        "queijo",
+        "azeitona",
+        "cebola",
+        "pimentão"
+      ],
+      "objetivo": "Aceita peixe como categoria. Não exige inferir a espécie salmão pela cor.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1565898193/rgb.png",
+      "sha256": "9253be23652ca6461c5ec29c31fb2d64980b127cf7af0125853a963c01c4b8f9"
+    },
+    {
+      "id": "dish_1561393764",
+      "kcal": 280.799988,
+      "mass_g": 182.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000027",
+          "name": "broccoli",
+          "grams": 49.0,
+          "kcal": 17.15
+        },
+        {
+          "id": "ingr_0000000008",
+          "name": "scrambled eggs",
+          "grams": 116.0,
+          "kcal": 171.68
+        },
+        {
+          "id": "ingr_0000000004",
+          "name": "bacon",
+          "grams": 17.0,
+          "kcal": 91.97
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/04_ovos_bacon_brocolis.png",
+      "titulo": "Ovos, bacon e brócolis",
+      "principais_esperados": [
+        "ovos",
+        "bacon",
+        "brócolis"
+      ],
+      "itens_opcionais": [],
+      "objetivo": "Três componentes separados e visualmente distintos.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1561393764/rgb.png",
+      "sha256": "a7f31c1a74dbd2c68ed9d93fe5db5f388b19f16e35719f68fd054b3465c9aaf5"
+    },
+    {
+      "id": "dish_1559849466",
+      "kcal": 467.613037,
+      "mass_g": 262.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000213",
+          "name": "pears",
+          "grams": 201.0,
+          "kcal": 114.972
+        },
+        {
+          "id": "ingr_0000000077",
+          "name": "almonds",
+          "grams": 61.0,
+          "kcal": 352.641
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/05_pera_amendoas.png",
+      "titulo": "Pera e amêndoas",
+      "principais_esperados": [
+        "pera",
+        "amêndoas"
+      ],
+      "itens_opcionais": [],
+      "objetivo": "Fruta inteira e oleaginosa, com alta densidade energética.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1559849466/rgb.png",
+      "sha256": "0afa815bd58729cb5bc651b943fcd1c74a131501d4b80a1ab0de98de8123d6ff"
+    },
+    {
+      "id": "dish_1560203400",
+      "kcal": 293.279999,
+      "mass_g": 104.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000392",
+          "name": "pepperoni pizza",
+          "grams": 104.0,
+          "kcal": 293.28
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/06_pizza_pepperoni.png",
+      "titulo": "Pizza de pepperoni",
+      "principais_esperados": [
+        "pizza de pepperoni"
+      ],
+      "itens_opcionais": [
+        "queijo",
+        "molho de tomate"
+      ],
+      "objetivo": "Preparação composta. Aceita pizza como item único com cobertura identificada.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1560203400/rgb.png",
+      "sha256": "fc3120aba80b5305b10ceb95d91a04c88cfb4a420a76f1ad5241e8a816453676"
+    },
+    {
+      "id": "dish_1562788506",
+      "kcal": 114.587997,
+      "mass_g": 108.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000205",
+          "name": "corn on the cob",
+          "grams": 108.0,
+          "kcal": 114.588
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/07_milho_espiga.png",
+      "titulo": "Milho na espiga",
+      "principais_esperados": [
+        "milho"
+      ],
+      "itens_opcionais": [],
+      "objetivo": "Alimento único com parte não comestível e porção visual pequena.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1562788506/rgb.png",
+      "sha256": "3c275361c6fb5e4f5bf9a5dd5f2dcdbfff4ee56eef599b20b77478a276f6dbab"
+    },
+    {
+      "id": "dish_1563909580",
+      "kcal": 544.311523,
+      "mass_g": 361.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000526",
+          "name": "mustard greens",
+          "grams": 8.366014,
+          "kcal": 2.25882378
+        },
+        {
+          "id": "ingr_0000000031",
+          "name": "cucumbers",
+          "grams": 6.692811,
+          "kcal": 0.6692811
+        },
+        {
+          "id": "ingr_0000000032",
+          "name": "tomatoes",
+          "grams": 4.183007,
+          "kcal": 1.42222238
+        },
+        {
+          "id": "ingr_0000000291",
+          "name": "salt",
+          "grams": 0.20915,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000126",
+          "name": "mustard",
+          "grams": 0.418301,
+          "kcal": 0.256418513
+        },
+        {
+          "id": "ingr_0000000122",
+          "name": "garlic",
+          "grams": 0.627451,
+          "kcal": 0.93490199
+        },
+        {
+          "id": "ingr_0000000194",
+          "name": "fried rice",
+          "grams": 122.0,
+          "kcal": 192.394
+        },
+        {
+          "id": "ingr_0000000011",
+          "name": "cheese pizza",
+          "grams": 88.0,
+          "kcal": 233.992
+        },
+        {
+          "id": "ingr_0000000189",
+          "name": "vinegar",
+          "grams": 3.346405,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000036",
+          "name": "spinach (raw)",
+          "grams": 33.464054,
+          "kcal": 7.69673242
+        },
+        {
+          "id": "ingr_0000000043",
+          "name": "green beans",
+          "grams": 84.825005,
+          "kcal": 26.29575155
+        },
+        {
+          "id": "ingr_0000000161",
+          "name": "olive oil",
+          "grams": 8.86781,
+          "kcal": 78.3914404
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/08_pizza_arroz_vegetais.png",
+      "titulo": "Pizza, arroz e vegetais",
+      "principais_esperados": [
+        "pizza",
+        "arroz",
+        "vagem",
+        "folhas verdes"
+      ],
+      "itens_opcionais": [
+        "pepino",
+        "tomate",
+        "mostarda"
+      ],
+      "objetivo": "Prato misto com componentes de tamanhos e densidades diferentes.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1563909580/rgb.png",
+      "sha256": "14e42294b03abbae995cc88f48446a6767c7871f59695777e6cfb5399b867dfd"
+    },
+    {
+      "id": "dish_1566587182",
+      "kcal": 531.260986,
+      "mass_g": 377.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000312",
+          "name": "pepper",
+          "grams": 0.390027,
+          "kcal": 0.1560108
+        },
+        {
+          "id": "ingr_0000000513",
+          "name": "millet",
+          "grams": 20.801426,
+          "kcal": 24.75369694
+        },
+        {
+          "id": "ingr_0000000042",
+          "name": "avocado",
+          "grams": 88.0,
+          "kcal": 140.8
+        },
+        {
+          "id": "ingr_0000000036",
+          "name": "spinach (raw)",
+          "grams": 4.160285,
+          "kcal": 0.95686555
+        },
+        {
+          "id": "ingr_0000000189",
+          "name": "vinegar",
+          "grams": 8.084805,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000161",
+          "name": "olive oil",
+          "grams": 20.329895,
+          "kcal": 179.7162718
+        },
+        {
+          "id": "ingr_0000000094",
+          "name": "onions",
+          "grams": 4.160285,
+          "kcal": 1.664114
+        },
+        {
+          "id": "ingr_0000000033",
+          "name": "bell peppers",
+          "grams": 10.400713,
+          "kcal": 4.1602852
+        },
+        {
+          "id": "ingr_0000000291",
+          "name": "salt",
+          "grams": 2.332793,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000122",
+          "name": "garlic",
+          "grams": 2.080142,
+          "kcal": 3.09941158
+        },
+        {
+          "id": "ingr_0000000471",
+          "name": "cherry tomatoes",
+          "grams": 8.084805,
+          "kcal": 1.4552649
+        },
+        {
+          "id": "ingr_0000000028",
+          "name": "chicken",
+          "grams": 83.205704,
+          "kcal": 137.2894116
+        },
+        {
+          "id": "ingr_0000000448",
+          "name": "jalapenos",
+          "grams": 4.160285,
+          "kcal": 1.20648265
+        },
+        {
+          "id": "ingr_0000000126",
+          "name": "mustard",
+          "grams": 1.263251,
+          "kcal": 0.774372863
+        },
+        {
+          "id": "ingr_0000000528",
+          "name": "celery root",
+          "grams": 8.084805,
+          "kcal": 3.3956181
+        },
+        {
+          "id": "ingr_0000000029",
+          "name": "mixed greens",
+          "grams": 101.060074,
+          "kcal": 28.29682072
+        },
+        {
+          "id": "ingr_0000000032",
+          "name": "tomatoes",
+          "grams": 10.400713,
+          "kcal": 3.53624242
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/09_frango_abacate_salada.png",
+      "titulo": "Frango, abacate e salada",
+      "principais_esperados": [
+        "frango",
+        "abacate",
+        "folhas verdes",
+        "tomate",
+        "pimentão"
+      ],
+      "itens_opcionais": [
+        "cebola",
+        "milheto",
+        "aipo-rábano",
+        "jalapeño"
+      ],
+      "objetivo": "Carne com tempero, salada e abacate parcialmente sobrepostos.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1566587182/rgb.png",
+      "sha256": "a8d7d24dca8b2693c07ca3f52274edba44fce0a41fb3909200b49f2fc6d9744a"
+    },
+    {
+      "id": "dish_1563996509",
+      "kcal": 365.184875,
+      "mass_g": 316.0,
+      "ingredients": [
+        {
+          "id": "ingr_0000000124",
+          "name": "walnuts",
+          "grams": 1.567445,
+          "kcal": 10.240118185
+        },
+        {
+          "id": "ingr_0000000007",
+          "name": "cauliflower",
+          "grams": 81.0,
+          "kcal": 20.25
+        },
+        {
+          "id": "ingr_0000000519",
+          "name": "oregano",
+          "grams": 0.279805,
+          "kcal": 0.7554735
+        },
+        {
+          "id": "ingr_0000000515",
+          "name": "arugula",
+          "grams": 46.126915,
+          "kcal": 11.53172875
+        },
+        {
+          "id": "ingr_0000000046",
+          "name": "mushroom",
+          "grams": 4.476886,
+          "kcal": 0.98491492
+        },
+        {
+          "id": "ingr_0000000517",
+          "name": "chard",
+          "grams": 7.837227,
+          "kcal": 1.48907313
+        },
+        {
+          "id": "ingr_0000000514",
+          "name": "wheat berry",
+          "grams": 8.953772,
+          "kcal": 8.14793252
+        },
+        {
+          "id": "ingr_0000000122",
+          "name": "garlic",
+          "grams": 0.895377,
+          "kcal": 1.33411173
+        },
+        {
+          "id": "ingr_0000000133",
+          "name": "shallots",
+          "grams": 0.447689,
+          "kcal": 0.0895378
+        },
+        {
+          "id": "ingr_0000000518",
+          "name": "thyme",
+          "grams": 0.279805,
+          "kcal": 0.28260305
+        },
+        {
+          "id": "ingr_0000000341",
+          "name": "cream",
+          "grams": 3.581508,
+          "kcal": 12.044611404
+        },
+        {
+          "id": "ingr_0000000126",
+          "name": "mustard",
+          "grams": 0.489827,
+          "kcal": 0.300263951
+        },
+        {
+          "id": "ingr_0000000516",
+          "name": "rosemary",
+          "grams": 0.279805,
+          "kcal": 0.36654455
+        },
+        {
+          "id": "ingr_0000000428",
+          "name": "white wine",
+          "grams": 0.223844,
+          "kcal": 0.18355208
+        },
+        {
+          "id": "ingr_0000000028",
+          "name": "chicken",
+          "grams": 89.537712,
+          "kcal": 147.7372248
+        },
+        {
+          "id": "ingr_0000000312",
+          "name": "pepper",
+          "grams": 0.496671,
+          "kcal": 0.1986684
+        },
+        {
+          "id": "ingr_0000000189",
+          "name": "vinegar",
+          "grams": 1.46948,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000161",
+          "name": "olive oil",
+          "grams": 7.165158,
+          "kcal": 63.33999672
+        },
+        {
+          "id": "ingr_0000000201",
+          "name": "blueberries",
+          "grams": 3.134891,
+          "kcal": 1.793157652
+        },
+        {
+          "id": "ingr_0000000520",
+          "name": "lemon juice",
+          "grams": 0.223844,
+          "kcal": 0.03805348
+        },
+        {
+          "id": "ingr_0000000521",
+          "name": "basil",
+          "grams": 0.447689,
+          "kcal": 0.10744536
+        },
+        {
+          "id": "ingr_0000000291",
+          "name": "salt",
+          "grams": 1.189273,
+          "kcal": 0.0
+        },
+        {
+          "id": "ingr_0000000441",
+          "name": "butter",
+          "grams": 0.895377,
+          "kcal": 6.41985309
+        },
+        {
+          "id": "ingr_0000000433",
+          "name": "roasted potatoes",
+          "grams": 55.0,
+          "kcal": 77.55
+        }
+      ],
+      "metadata_file": "dish_metadata_cafe1.csv",
+      "arquivo": "exemplos/10_frango_couveflor_batata.png",
+      "titulo": "Frango, couve-flor e batata",
+      "principais_esperados": [
+        "frango",
+        "couve-flor",
+        "batata",
+        "folhas verdes"
+      ],
+      "itens_opcionais": [
+        "mirtilos",
+        "nozes",
+        "cogumelo",
+        "trigo"
+      ],
+      "objetivo": "Folhas ocultam parte da batata e da carne.",
+      "fonte_imagem": "https://storage.googleapis.com/nutrition5k_dataset/nutrition5k_dataset/imagery/realsense_overhead/dish_1563996509/rgb.png",
+      "sha256": "0b63667857ca23483b7392a46f366759dc9624e2c125bd36c6e2a53d4a3e0a1e"
+    }
+  ]
+}

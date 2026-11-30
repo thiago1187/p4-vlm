@@ -1,0 +1,229 @@
+{
+  "n_imagens": 10,
+  "alimentos_acertos": 6,
+  "kcal_acertos": 7,
+  "kcal_cobertura": 10,
+  "mae_kcal": 64.0862015,
+  "mape": 0.1878642176305668,
+  "anotacao": "Referências e conferência visual inicial por Codex com apoio dos metadados. Não representa validação por nutricionista nem anotação humana independente.",
+  "detalhes": [
+    {
+      "imagem": "exemplos/01_frango_arroz.png",
+      "titulo": "Frango com arroz integral",
+      "esperado": [
+        "frango",
+        "arroz"
+      ],
+      "vlm": [
+        "Arroz",
+        "Peixe assado"
+      ],
+      "alimentos_acertou": 0,
+      "justificativa": "Identificou arroz, mas chamou de peixe a carne registrada como frango nos metadados. Não se exige reconhecer o arroz integral nem os temperos ocultos.",
+      "kcal_referencia": 432.063416,
+      "kcal_vlm": 250.0,
+      "erro_relativo": 0.4213812353879089,
+      "kcal_acertou": 0,
+      "status": "ok",
+      "duracao_s": 2.314
+    },
+    {
+      "imagem": "exemplos/02_salada_grao_bico.png",
+      "titulo": "Salada com grão-de-bico",
+      "esperado": [
+        "folhas verdes",
+        "grão-de-bico",
+        "pepino"
+      ],
+      "vlm": [
+        "Salada de folhas verdes (mix de folhas)",
+        "Grão-de-bico",
+        "Cebola roxa",
+        "Azeitonas pretas",
+        "Pepino",
+        "Cenoura"
+      ],
+      "alimentos_acertou": 0,
+      "justificativa": "Reconheceu folhas, grão-de-bico e pepino. Incluiu azeitonas pretas, ausentes dos metadados. A referência contém mirtilos, e os pequenos frutos escuros são compatíveis com eles. Os itens principais corretos não anulam a inclusão indevida.",
+      "kcal_referencia": 268.266998,
+      "kcal_vlm": 263.0,
+      "erro_relativo": 0.019633417599879358,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 3.987
+    },
+    {
+      "imagem": "exemplos/03_peixe_vagem_salada.png",
+      "titulo": "Peixe, vagem e salada",
+      "esperado": [
+        "peixe",
+        "vagem",
+        "folhas verdes"
+      ],
+      "vlm": [
+        "Vagem",
+        "Peixe assado",
+        "Arroz",
+        "Salada de folhas verdes"
+      ],
+      "alimentos_acertou": 1,
+      "justificativa": "Reconheceu peixe, vagem, arroz e folhas. O pepino dos metadados está encoberto e não é exigido. A revisão visual em resolução completa corrigiu a anotação inicial, preservada em manifesto_execucao.json. Peixe é aceito como categoria sem exigir a espécie salmão.",
+      "kcal_referencia": 291.914032,
+      "kcal_vlm": 330.0,
+      "erro_relativo": 0.13046980900185018,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 3.528
+    },
+    {
+      "imagem": "exemplos/04_ovos_bacon_brocolis.png",
+      "titulo": "Ovos, bacon e brócolis",
+      "esperado": [
+        "ovos",
+        "bacon",
+        "brócolis"
+      ],
+      "vlm": [
+        "Brócolis",
+        "Bacon",
+        "Ovos mexidos"
+      ],
+      "alimentos_acertou": 1,
+      "justificativa": "Reconheceu os três componentes principais: ovos, bacon e brócolis, sem acrescentar alimento indevido.",
+      "kcal_referencia": 280.799988,
+      "kcal_vlm": 334.0,
+      "erro_relativo": 0.1894587402902596,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 9.236
+    },
+    {
+      "imagem": "exemplos/05_pera_amendoas.png",
+      "titulo": "Pera e amêndoas",
+      "esperado": [
+        "pera",
+        "amêndoas"
+      ],
+      "vlm": [
+        "Amêndoas",
+        "Pera"
+      ],
+      "alimentos_acertou": 1,
+      "justificativa": "Reconheceu pera e amêndoas. A quantidade incorreta é avaliada separadamente no campo kcal_total.",
+      "kcal_referencia": 467.613037,
+      "kcal_vlm": 262.0,
+      "erro_relativo": 0.4397076658065887,
+      "kcal_acertou": 0,
+      "status": "ok",
+      "duracao_s": 7.372
+    },
+    {
+      "imagem": "exemplos/06_pizza_pepperoni.png",
+      "titulo": "Pizza de pepperoni",
+      "esperado": [
+        "pizza de pepperoni"
+      ],
+      "vlm": [
+        "Fatia de pizza de pepperoni"
+      ],
+      "alimentos_acertou": 1,
+      "justificativa": "Reconheceu a preparação composta como pizza de pepperoni, sem contar novamente massa, queijo ou cobertura.",
+      "kcal_referencia": 293.279999,
+      "kcal_vlm": 280.0,
+      "erro_relativo": 0.04528095691926123,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 6.827
+    },
+    {
+      "imagem": "exemplos/07_milho_espiga.png",
+      "titulo": "Milho na espiga",
+      "esperado": [
+        "milho"
+      ],
+      "vlm": [
+        "Milho cozido"
+      ],
+      "alimentos_acertou": 1,
+      "justificativa": "Reconheceu milho. O tamanho da porção não interfere no acerto de identificação.",
+      "kcal_referencia": 114.587997,
+      "kcal_vlm": 66.0,
+      "erro_relativo": 0.42402344287421306,
+      "kcal_acertou": 0,
+      "status": "ok",
+      "duracao_s": 7.596
+    },
+    {
+      "imagem": "exemplos/08_pizza_arroz_vegetais.png",
+      "titulo": "Pizza, arroz e vegetais",
+      "esperado": [
+        "pizza",
+        "arroz",
+        "vagem",
+        "folhas verdes"
+      ],
+      "vlm": [
+        "Feijão verde",
+        "Salada de folhas verdes",
+        "Arroz amarelo",
+        "Fatias de pizza"
+      ],
+      "alimentos_acertou": 1,
+      "justificativa": "Reconheceu pizza, arroz, folhas e feijão verde, aceito aqui como denominação de vagem (green beans). A hipótese de preparo no texto não foi tratada como ingrediente adicional confirmado.",
+      "kcal_referencia": 544.311523,
+      "kcal_vlm": 571.0,
+      "erro_relativo": 0.04903162228296246,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 8.466
+    },
+    {
+      "imagem": "exemplos/09_frango_abacate_salada.png",
+      "titulo": "Frango, abacate e salada",
+      "esperado": [
+        "frango",
+        "abacate",
+        "folhas verdes",
+        "tomate",
+        "pimentão"
+      ],
+      "vlm": [
+        "Abacate",
+        "Salada de folhas verdes, tomate e pimentão",
+        "Peixe empanado"
+      ],
+      "alimentos_acertou": 0,
+      "justificativa": "Reconheceu abacate, folhas, tomate e pimentão, mas chamou de peixe empanado a carne registrada como frango.",
+      "kcal_referencia": 531.260986,
+      "kcal_vlm": 500.0,
+      "erro_relativo": 0.058842992095790754,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 7.732
+    },
+    {
+      "imagem": "exemplos/10_frango_couveflor_batata.png",
+      "titulo": "Frango, couve-flor e batata",
+      "esperado": [
+        "frango",
+        "couve-flor",
+        "batata",
+        "folhas verdes"
+      ],
+      "vlm": [
+        "Salada de folhas verdes (rúcula e alface)",
+        "Frango grelhado",
+        "Couve-flor cozida",
+        "Batatas cozidas"
+      ],
+      "alimentos_acertou": 0,
+      "justificativa": "Reconheceu frango, couve-flor, batata e folhas. Acrescentou a identificação específica alface, ausente da referência, que lista rúcula e acelga. Pelo critério estrito definido antes da execução, uma inclusão indevida reprova a imagem mesmo com os componentes principais corretos. Não era obrigatório especificar a espécie de folha.",
+      "kcal_referencia": 365.184875,
+      "kcal_vlm": 402.0,
+      "erro_relativo": 0.10081229404695369,
+      "kcal_acertou": 1,
+      "status": "ok",
+      "duracao_s": 6.855
+    }
+  ]
+}

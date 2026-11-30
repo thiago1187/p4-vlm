@@ -1,0 +1,19 @@
+test_formato_nao_suportado_continua_rejeitado (test_imagens.LeituraDeImagens.test_formato_nao_suportado_continua_rejeitado) ... ok
+test_formatos_convencionais_continuam_aceitos (test_imagens.LeituraDeImagens.test_formatos_convencionais_continuam_aceitos) ... ok
+test_jpeg_com_imagem_auxiliar_usa_foto_principal_e_orientacao (test_imagens.LeituraDeImagens.test_jpeg_com_imagem_auxiliar_usa_foto_principal_e_orientacao) ... ok
+test_upload_jpeg_com_imagem_auxiliar_habilita_analise (test_imagens.LeituraDeImagens.test_upload_jpeg_com_imagem_auxiliar_habilita_analise) ... 2026-11-30 11:44:30.146 WARNING streamlit.runtime.scriptrunner_utils.script_run_context: Thread 'MainThread': missing ScriptRunContext! This warning can be ignored when running in bare mode.
+ok
+test_aceita_imagem_sem_comida (test_validacao.ValidacaoJSON.test_aceita_imagem_sem_comida) ... ok
+test_aceita_resposta_completa (test_validacao.ValidacaoJSON.test_aceita_resposta_completa) ... ok
+test_estimativa_ausente_remove_total (test_validacao.ValidacaoJSON.test_estimativa_ausente_remove_total) ... ok
+test_recalcula_soma_incorreta (test_validacao.ValidacaoJSON.test_recalcula_soma_incorreta) ... ok
+test_rejeita_booleano_como_calorias (test_validacao.ValidacaoJSON.test_rejeita_booleano_como_calorias) ... ok
+test_rejeita_calorias_em_imagem_sem_comida (test_validacao.ValidacaoJSON.test_rejeita_calorias_em_imagem_sem_comida) ... ok
+test_rejeita_campo_ausente (test_validacao.ValidacaoJSON.test_rejeita_campo_ausente) ... ok
+test_rejeita_numero_negativo (test_validacao.ValidacaoJSON.test_rejeita_numero_negativo) ... ok
+test_rejeita_status_desconhecido (test_validacao.ValidacaoJSON.test_rejeita_status_desconhecido) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.616s
+
+OK
