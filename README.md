@@ -149,6 +149,52 @@ A disciplina permite o uso de IA no código e pede que a proposta e o README sej
 
 A ideia, a proposta, este README, os slides e a escolha das fotos de teste são do grupo. As respostas em `resultados/` são saídas do próprio modelo avaliado, sem edição.
 
+### Prompts usados com o Claude Code
+
+Os prompts estão na ordem em que foram enviados, como foram escritos. Tiramos apenas os e-mails e um pedido sobre o acesso ao repositório.
+
+**24/11/2026**
+
+1. "preciso fazer a P4, analise oque eu preciso fazer para eu ja ir adiantando o trabalho. divida em tarefas meu grupo tem 3 pessoas. regra de trabalho comigo, utilize a minha conta github quando for fazer comandos git, a conta ja esta nesse macbook thiago1187 o nome. tambem nao utilize algo muito aprofundado por ser um trabalho tranquilo e com zero valor de comercial, é somente pratico e experimental"
+2. "leitor de rotulo para quem tem alergia é legal, pode ser qualquer tema? pode usar o meu github a vontade, deixe publico, e nao deixe claude como colaborador, somente a minha conta real"
+3. "declaracao de IA terá, mas por enquanto nao preencha nada, pois nao comecamos o trabalho estamos preparando"
+4. "me de ideias legais e faceis de fazer"
+5. "o tema pode ser quantas calorias tem o meu prato? ai tira foto do prato e descobre aproximadamente"
+6. "como a ideia é de faculdade, pode ser reconhecer oque tem no prato e estimar as calorias, nao precisa ser perfeito"
+7. "quero que voce crie um documento para mostrar a ideia do que vamos fazer, o tema e oque vamos inputar e ter de output. ferramentas que vamos utilizar e como vamos utilizar de forma simples de entender, isso é para eu mandar para outra ia entender do projeto ou ate os parceiros de grupo entender oque esta planejado"
+8. "quero um doc, pdf sem mostrar a conta [omitida] e coisas que não importam"
+9. Texto do grupo descrevendo o projeto, seguido de "Vamos começar o trabalho e planejamento: coloquei a minha chave do groq já no .env.example já esta com o repositorio conectado". A chave foi movida para o `.env` e nunca entrou no repositório.
+
+   <details>
+   <summary>Ver o texto do grupo</summary>
+
+   > Quero sua ajuda para desenvolver a Prática 4 de Visão Computacional. Deixei disponíveis os materiais das aulas 09 e 10 e o arquivo "P4 — Sua Aplicação com VLM", que contém as orientações do professor. Leia esses arquivos para entender o que foi pedido e use o enunciado da P4 como referência principal. Aproveite os exemplos das aulas que fizerem sentido para o projeto.
+   >
+   > A ideia do nosso grupo é criar um aplicativo que analisa a foto de um prato de comida, identifica os alimentos e estima as calorias de cada um e do prato inteiro. Pensamos em algo simples: a pessoa envia uma foto ou usa a câmera, clica para analisar e recebe o resultado de forma organizada. Ela também pode acrescentar alguma informação, como "comi só metade" ou "o frango foi frito", para ajudar na análise.
+   >
+   > Sabemos que não dá para descobrir o peso e as calorias exatas só pela imagem. Por isso, o aplicativo precisa deixar claro que o resultado é aproximado e explicar quando não conseguir identificar um alimento ou estimar uma porção com segurança. Também não deve inventar ingredientes que não aparecem na foto.
+   >
+   > Pretendemos usar Python, Streamlit e um VLM pela API da Groq, aproveitando o que foi apresentado na Aula 09. Se houver código inicial disponível, veja o que já está feito antes de propor alterações. Queremos uma interface fácil de usar, com os alimentos, as porções estimadas e as calorias bem apresentados, mantendo a resposta em JSON disponível nos detalhes.
+   >
+   > Ajude a transformar essa ideia em um aplicativo funcionando, seguindo os requisitos de implementação, testes e apresentação que estão no enunciado. Queremos testar com fotos reais, registrar os acertos e os erros e entender as limitações do modelo. Não preencha resultados de testes que ainda não fizemos.
+   >
+   > Somos três integrantes e precisamos entender o código e as decisões para conseguir apresentar o trabalho. Explique as etapas de um jeito simples, relacionando com o conteúdo das aulas, e ajude a dividir as tarefas entre nós. Como a proposta e o README precisam ser autorais, nessas partes nos ajude a organizar as ideias e revisar o que escrevermos.
+   >
+   > Comece dizendo o que entendeu da ideia, se ela atende ao que o professor pediu e o que precisamos fazer primeiro. Depois, vamos desenvolvendo por etapas, mantendo o projeto dentro do que conseguimos implementar, testar e explicar.
+
+   </details>
+
+10. "nomes: Thiago Alves Macena ([e-mail omitido]) Henrique Bouwman ([e-mail omitido]) (Alana Cavalcanti [e-mail omitido]) github henrique: https://github.com/henriquebouwman entregue um plano do que precisamos entregar e fazer por partes"
+11. "parte 0 ate 3 esta feita já, avalie para ver se esta bom e se falta algo. não precisa ficar muito complexo"
+
+**25/11/2026**
+
+12. "percebi que ao analisar um prato ele ta errando um pouco as gramas para mais, teria como calibrar ou treinar isso?"
+
+**30/11/2026**
+
+13. "subi o slide, mas precisamos finalizar o readme, com a declaracao de IA e reveja se esta tudo certo como o professor pediu"
+
 ## Integrantes
 
 Thiago Alves Macena, Henrique Bouwman e Alana Cavalcanti.
