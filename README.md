@@ -113,6 +113,8 @@ A melhora foi parcial. Foram seis chamadas extras, separadas da avaliação prin
 
 A foto não revela o peso exato, a profundidade da porção ou ingredientes escondidos. Óleo, molho e forma de preparo podem mudar bastante as calorias. O modelo também pode dar respostas diferentes para a mesma imagem.
 
+Cada foto consome cerca de 2 mil tokens de entrada, e o plano gratuito da Groq limita as chamadas por minuto. Em análises seguidas, o app pode pedir para esperar um pouco.
+
 A confiança exibida é uma avaliação do próprio modelo, não uma taxa de acerto medida. Além disso, as dez fotos vêm de um único conjunto de cafeterias na Califórnia e não representam toda a variedade de pratos do nosso dia a dia.
 
 ## Como conferir os testes
@@ -137,6 +139,16 @@ A [apresentação em PDF](apresentacao/Prato-em-Foco-P4-final.pdf) reúne os pri
 
 As fotos para testar estão na pasta [exemplos](exemplos/). As respostas completas e os registros da avaliação estão em [resultados](resultados/2026-11-30/).
 
+## Declaração de uso de IA
+
+A disciplina permite o uso de IA no código e pede que a proposta e o README sejam autorais. Usamos IA nestas partes do projeto.
+
+- **Código.** O Claude Code, da Anthropic, gerou a estrutura inicial do app a partir do `perguntar_vlm` da Aula 09: `vlm_client.py`, `app.py` e `avaliar.py`. Os ajustes seguintes no prompt, na validação e na interface (`prompts.py`, `analise.py`, `app.py` e `vlm_client.py`) também foram feitos com apoio de IA. Revisamos e testamos o código antes de usar.
+- **Planejamento e revisão.** O Claude Code ajudou a dividir o trabalho em partes, no arquivo [TAREFAS.md](TAREFAS.md), e revisou o código e o andamento do projeto.
+- **Conferência da avaliação.** A conferência visual das dez fotos e a comparação dos nomes com o gabarito tiveram apoio do Codex, da OpenAI. Os critérios e as justificativas de cada caso estão em [revisao_alimentos.json](resultados/2026-11-30/revisao_alimentos.json). Não houve revisão independente de um nutricionista.
+
+A ideia, a proposta, este README, os slides e a escolha das fotos de teste são do grupo. As respostas em `resultados/` são saídas do próprio modelo avaliado, sem edição.
+
 ## Integrantes
 
-Thiago, Henrique e Alana.
+Thiago Alves Macena, Henrique Bouwman e Alana Cavalcanti.

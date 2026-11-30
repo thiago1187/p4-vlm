@@ -152,4 +152,4 @@ Cada registro permite rastrear imagem, hash, modelo, texto extra, prompt, respos
 - [Tabela de avaliação](avaliacao.csv).
 - `resultados/2026-11-30/`: evidências completas, revisão e métricas.
 
-O README está preenchido. A declaração de uso de IA será acrescentada depois pelo grupo, conforme combinado. A apresentação presencial e a revisão final do material continuam sendo responsabilidades do grupo.
+O README está preenchido, com a declaração de uso de IA. A apresentação presencial e a revisão final do material continuam sendo responsabilidades do grupo.

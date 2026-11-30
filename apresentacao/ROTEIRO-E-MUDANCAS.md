@@ -2,7 +2,7 @@
 
 ## Mensagem pronta para compartilhar
 
-> Finalizamos a avaliação com dez fotos reais do Nutrition5k, com fonte e referência nutricional documentadas. O modelo acertou a identificação em 6/10 fotos e ficou dentro de ±30% das calorias de referência em 7/10. Os slides agora têm a galeria das fotos, os resultados por caso, os dois erros trazidos pela Alana e os testes de melhoria. O contexto correto ajudou a reconhecer o frango. O reforço contra bife escondido teve melhora parcial, então não afirmamos que resolveu o problema. Os treze testes do código passaram, inclusive em instalação nova. O README também está preenchido. A declaração de uso de IA será acrescentada depois pelo grupo.
+> Finalizamos a avaliação com dez fotos reais do Nutrition5k, com fonte e referência nutricional documentadas. O modelo acertou a identificação em 6/10 fotos e ficou dentro de ±30% das calorias de referência em 7/10. Os slides agora têm a galeria das fotos, os resultados por caso, os dois erros trazidos pela Alana e os testes de melhoria. O contexto correto ajudou a reconhecer o frango. O reforço contra bife escondido teve melhora parcial, então não afirmamos que resolveu o problema. Os treze testes do código passaram, inclusive em instalação nova. O README também está preenchido. A declaração de uso de IA está no README.
 
 ## O que foi adicionado ou corrigido
 
@@ -67,4 +67,4 @@ O ensaio real precisa ser feito pelo grupo. Este roteiro é uma distribuição s
 
 ## Entrega
 
-O material está organizado no repositório, com fontes e evidências. O README está preenchido, e o grupo vai acrescentar a declaração de uso de IA depois. O envio efetivo do link no Classroom deve ser conferido na conta da equipe. A presença e a fala dos três integrantes dependem do grupo.
+O material está organizado no repositório, com fontes e evidências. O README está preenchido, com a declaração de uso de IA. O envio efetivo do link no Classroom deve ser conferido na conta da equipe. A presença e a fala dos três integrantes dependem do grupo.
